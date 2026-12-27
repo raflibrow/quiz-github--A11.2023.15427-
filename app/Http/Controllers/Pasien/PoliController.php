@@ -63,4 +63,36 @@ class PoliController extends Controller
             ->with('message', 'Berhasil Mendaftar ke Poli')
             ->with('type', 'success');
     }
+
+    public function riwayat()
+    {
+        $riwayat = DaftarPoli::with([
+            'jadwalPeriksa.dokter.poli',
+            'periksas.detailPeriksas.obat',
+        ])
+            ->where('id_pasien', Auth::id())
+            ->latest()
+            ->get();
+
+        return view('pasien.riwayat', compact('riwayat'));
+    }
+
+    public function detailRiwayat(string $id)
+    {
+        $pendaftaran = DaftarPoli::with([
+            'pasien',
+            'jadwalPeriksa.dokter.poli',
+            'periksas.detailPeriksas.obat',
+        ])
+            ->where('id_pasien', Auth::id())
+            ->findOrFail($id);
+
+        $periksa = $pendaftaran->periksas->sortByDesc('tgl_periksa')->first();
+
+        if (!$periksa) {
+            abort(404, 'Pemeriksaan belum tersedia.');
+        }
+
+        return view('pasien.riwayat-detail', compact('pendaftaran', 'periksa'));
+    }
 }

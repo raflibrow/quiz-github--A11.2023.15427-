@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AdminPoliController;
 use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Admin\PasienController;
+use App\Http\Controllers\Admin\DataExportController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Pasien\PoliController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
@@ -19,11 +21,22 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+});
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+
+    Route::get('/export/{dataset}/excel', [DataExportController::class, 'excel'])
+        ->whereIn('dataset', ['dokter', 'pasien', 'obat'])
+        ->name('admin.exports.excel');
+    Route::get('/export/{dataset}/pdf', [DataExportController::class, 'pdf'])
+        ->whereIn('dataset', ['dokter', 'pasien', 'obat'])
+        ->name('admin.exports.pdf');
 
     Route::resource('polis', AdminPoliController::class);
     Route::resource('dokter', DokterController::class)->except('show');
@@ -50,6 +63,12 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
 
     Route::post('/daftar', [PoliController::class, 'submit'])
         ->name('pasien.daftar.submit');
+
+    Route::get('/riwayat', [PoliController::class, 'riwayat'])
+        ->name('pasien.riwayat');
+
+    Route::get('/riwayat/{id}', [PoliController::class, 'detailRiwayat'])
+        ->name('pasien.riwayat.detail');
 
 });
 

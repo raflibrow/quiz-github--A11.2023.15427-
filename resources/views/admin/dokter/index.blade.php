@@ -1,13 +1,17 @@
 <x-layouts.app title="Data Dokter">
 
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h2 class="text-2xl font-bold text-slate-800">Data Dokter</h2>
 
-        <a href="{{ route('dokter.create') }}"
-            class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition">
-            <i class="fas fa-plus text-sm"></i>
-            Tambah Dokter
-        </a>
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('admin.exports.excel', 'dokter') }}" class="btn btn-success btn-sm text-white">Export Excel</a>
+            <a href="{{ route('admin.exports.pdf', 'dokter') }}" class="btn btn-error btn-sm text-white">Export PDF</a>
+            <a href="{{ route('dokter.create') }}"
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-plus text-sm"></i>
+                Tambah Dokter
+            </a>
+        </div>
     </div>
 
     <div class="card bg-base-100 shadow-md rounded-2 border">

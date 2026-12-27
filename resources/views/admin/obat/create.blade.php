@@ -65,6 +65,23 @@
                     @enderror
                 </div>
 
+                <div class="form-control mb-6">
+                    <label class="label pb-1">
+                        <span class="text-sm font-semibold text-gray-700">
+                            Stok <span class="text-red-500">*</span>
+                        </span>
+                    </label>
+                    <input type="number" name="stok" value="{{ old('stok', 0) }}" min="0"
+                        placeholder="Masukkan jumlah stok"
+                        class="input input-bordered w-full rounded-lg text-sm @error('stok') input-error @enderror"
+                        required>
+                    @error('stok')
+                    <label class="label pt-1">
+                        <span class="label-text-alt text-red-500">{{ $message }}</span>
+                    </label>
+                    @enderror
+                </div>
+
                 <div class="flex gap-3">
                     <button type="submit"
                         class="flex items-center gap-2 px-6 py-2.5 bg-[#4f35d2] hover:bg-[#4029b5] text-white rounded-lg text-sm font-semibold transition">
@@ -79,5 +96,4 @@
             </form>
         </div>
     </div>
-+
 </x-layouts.app>

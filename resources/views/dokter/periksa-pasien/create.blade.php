@@ -20,6 +20,12 @@
                 @csrf
                 <input type="hidden" name="id_daftar_poli" value="{{ $id }}">
 
+                @if ($errors->any())
+                    <div class="alert alert-error mb-5 rounded-xl text-sm">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
                 {{-- Pilih Obat --}}
                 <div class="form-control mb-5">
                     <label class="label pb-1">
@@ -30,8 +36,10 @@
                         @foreach ($obats as $obat)
                             <option value="{{ $obat->id }}"
                                 data-nama="{{ $obat->nama_obat }}"
-                                data-harga="{{ $obat->harga }}">
-                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga) }}
+                                data-harga="{{ $obat->harga }}"
+                                data-stok="{{ $obat->stok }}"
+                                {{ $obat->stok < 1 ? 'disabled' : '' }}>
+                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga) }} (Stok: {{ $obat->stok }})
                             </option>
                         @endforeach
                     </select>

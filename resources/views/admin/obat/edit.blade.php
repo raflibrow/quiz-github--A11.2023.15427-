@@ -52,6 +52,19 @@
                     @enderror
                 </div>
 
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">
+                        Stok <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" name="stok" value="{{ old('stok', $obat->stok) }}" min="0"
+                        placeholder="Masukkan jumlah stok"
+                        class="w-full px-4 py-2 rounded-lg border-2 border-slate-300 focus:border-primary focus:outline-none @error('stok') border-red-500 @enderror"
+                        required>
+                    @error('stok')
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 <div class="flex gap-3">
                     <button type="submit"
                         class="px-6 py-2.5 rounded-lg bg-[#4f35d2] hover:bg-[#4029b5] text-white font-semibold text-sm transition">
